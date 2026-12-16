@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.v1.routers import incidents
+from incident_bot.api.v1.routers import incidents
 
 
 api_router = APIRouter()
