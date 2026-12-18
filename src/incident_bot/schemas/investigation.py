@@ -1,4 +1,6 @@
 
+from pydantic import BaseModel
+from datetime import datetime
 from enum import Enum
 
 from pydantic import BaseModel, Field
@@ -45,3 +47,24 @@ class InvestigationReport(BaseModel):
         default_factory=list,
         description="Questions that require further investigation"
     )
+
+
+class InvestigationRequest(BaseModel):
+    incident: str = Field(
+        min_length=20,
+        description="Description of the incident to investigate",
+    )
+
+
+class InvestigationSummary(BaseModel):
+    thread_id: str
+    incident_description: str
+    status: str
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class InvestigationDetail(InvestigationSummary):
+    report: dict | None = None
+    remediation_plan: dict | None = None
